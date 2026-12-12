@@ -1,6 +1,6 @@
 import { inject } from "@angular/core";
 import { type CanMatchFn } from "@angular/router";
-import { QueryClient } from "@tanstack/angular-query-experimental";
+import { QueryClient } from "@tanstack/angular-query";
 
 import { queryKeys } from "../services/queryKeys";
 import { UsersQueryService } from "../services/users.query.service";

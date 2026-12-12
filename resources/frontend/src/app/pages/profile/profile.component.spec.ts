@@ -6,11 +6,11 @@ import {
 import { provideZonelessChangeDetection } from "@angular/core";
 import { type ComponentFixture, TestBed } from "@angular/core/testing";
 import { provideRouter, Router } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 import userEvent from "@testing-library/user-event";
 
-import { testQueryClient } from "../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../mocks/testQueryClient";
 import { createGetSessionOkResponse } from "../../../mocks/users/createGetSessionOkResponse";
 import { createUpdateProfileOkResponse } from "../../../mocks/users/createUpdateProfileOkResponse";
 import deleteProfileErrorResponse from "../../../mocks/users/deleteProfileErrorResponse.json";
@@ -384,7 +384,7 @@ async function renderProfileComponent() {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter([
         {
           path: "profil",

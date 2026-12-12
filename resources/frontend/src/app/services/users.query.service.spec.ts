@@ -13,11 +13,11 @@ import {
   injectMutation,
   provideTanStackQuery,
   QueryClient,
-} from "@tanstack/angular-query-experimental";
+} from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 import userEvent from "@testing-library/user-event";
 
-import { testQueryClient } from "../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../mocks/testQueryClient";
 import { createGetSessionOkResponse } from "../../mocks/users/createGetSessionOkResponse";
 import { deleteProfileRequest } from "../../mocks/users/deleteProfileRequest";
 import { loginRequest } from "../../mocks/users/loginRequest";
@@ -87,7 +87,7 @@ describe("UsersQueryService", () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideTanStackQuery(testQueryClient),
+        provideTanStackQuery(createTestQueryClient),
         provideZonelessChangeDetection(),
       ],
     });

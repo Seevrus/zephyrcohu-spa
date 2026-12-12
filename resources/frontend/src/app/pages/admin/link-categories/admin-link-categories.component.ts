@@ -3,10 +3,7 @@ import { MatButton } from "@angular/material/button";
 import { MatDialog } from "@angular/material/dialog";
 import { MatProgressBar } from "@angular/material/progress-bar";
 import { RouterLink } from "@angular/router";
-import {
-  injectMutation,
-  injectQuery,
-} from "@tanstack/angular-query-experimental";
+import { injectMutation, injectQuery } from "@tanstack/angular-query";
 import { AgGridAngular } from "ag-grid-angular";
 import { type ColDef } from "ag-grid-community";
 

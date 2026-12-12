@@ -5,7 +5,7 @@ import {
   mutationOptions,
   QueryClient,
   queryOptions,
-} from "@tanstack/angular-query-experimental";
+} from "@tanstack/angular-query";
 import { catchError, lastValueFrom, map, throwError } from "rxjs";
 
 import { type ZephyrHttpError } from "../../api/ZephyrHttpError";

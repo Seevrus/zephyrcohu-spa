@@ -2,7 +2,7 @@ import { Component, computed, effect, inject, input } from "@angular/core";
 import { MatProgressBar } from "@angular/material/progress-bar";
 import { DomSanitizer, Title } from "@angular/platform-browser";
 import { Router } from "@angular/router";
-import { injectQuery } from "@tanstack/angular-query-experimental";
+import { injectQuery } from "@tanstack/angular-query";
 import DOMPurify from "dompurify";
 
 import { formatDisplayDate } from "../../../mappers/dates";

@@ -8,7 +8,7 @@ import {
 } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { Router } from "@angular/router";
-import { injectMutation } from "@tanstack/angular-query-experimental";
+import { injectMutation } from "@tanstack/angular-query";
 
 import { ZephyrHttpError } from "../../../api/ZephyrHttpError";
 import { zephyr } from "../../../constants/forms";

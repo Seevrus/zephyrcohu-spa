@@ -7,7 +7,7 @@ import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { Title } from "@angular/platform-browser";
 import { provideRouter, Router } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 import { type UserEvent, userEvent } from "@testing-library/user-event";
 
@@ -15,7 +15,7 @@ import { createGetNewsItemErrorResponse } from "../../../mocks/news/createGetNew
 import { createGetNewsItemOkResponse } from "../../../mocks/news/createGetNewsItemOkResponse";
 import { matchMarkNewsItemAsReadRequest } from "../../../mocks/news/markNewsItemAsReadRequest";
 import { matchNewsItemRequest } from "../../../mocks/news/newsItemRequest";
-import { testQueryClient } from "../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../mocks/testQueryClient";
 import { BreadcrumbService } from "../../services/breadcrumb.service";
 import { NewsArticleComponent } from "./news-article.component";
 
@@ -341,7 +341,7 @@ async function renderNewsArticle(id = "1") {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter([{ path: "hirek", children: [] }]),
       provideZonelessChangeDetection(),
     ],

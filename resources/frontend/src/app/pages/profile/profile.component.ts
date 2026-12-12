@@ -23,10 +23,7 @@ import {
 } from "@angular/material/input";
 import { MatDivider } from "@angular/material/list";
 import { Router } from "@angular/router";
-import {
-  injectMutation,
-  injectQuery,
-} from "@tanstack/angular-query-experimental";
+import { injectMutation, injectQuery } from "@tanstack/angular-query";
 import { type Subscription } from "rxjs";
 
 import { mapUpdateProfileRequest } from "../../../mappers/mapUpdateProfileRequest";

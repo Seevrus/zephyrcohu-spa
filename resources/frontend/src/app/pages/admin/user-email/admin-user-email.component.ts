@@ -19,10 +19,7 @@ import { MatError, MatFormField, MatLabel } from "@angular/material/form-field";
 import { MatInput } from "@angular/material/input";
 import { Title } from "@angular/platform-browser";
 import { Router, RouterLink } from "@angular/router";
-import {
-  injectMutation,
-  injectQuery,
-} from "@tanstack/angular-query-experimental";
+import { injectMutation, injectQuery } from "@tanstack/angular-query";
 
 import { ZephyrHttpError } from "../../../../api/ZephyrHttpError";
 import { type SendAdminUserEmailRequest } from "../../../../types/admin-users";

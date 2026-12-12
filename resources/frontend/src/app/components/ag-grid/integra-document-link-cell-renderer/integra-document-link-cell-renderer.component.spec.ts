@@ -5,13 +5,13 @@ import {
 } from "@angular/common/http/testing";
 import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 import { userEvent } from "@testing-library/user-event";
 import type { ICellRendererParams } from "ag-grid-community";
 
 import { matchDownloadIntegraDocumentRequest } from "../../../../mocks/integra/downloadIntegraDocumentRequest";
-import { testQueryClient } from "../../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../../mocks/testQueryClient";
 import type { IntegraItem } from "../../../../types/integra";
 import { IntegraDocumentLinkCellRendererComponent } from "./integra-document-link-cell-renderer.component";
 
@@ -103,7 +103,7 @@ async function renderCellRenderer(integraItem: IntegraItem) {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideZonelessChangeDetection(),
     ],
   });

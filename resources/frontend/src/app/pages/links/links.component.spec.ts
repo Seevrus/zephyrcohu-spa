@@ -6,13 +6,13 @@ import {
 import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { provideRouter } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 
 import { createGetLinksOkResponse } from "../../../mocks/links/createGetLinksOkResponse";
 import getLinksErrorResponse from "../../../mocks/links/getLinksErrorResponse.json";
 import { matchLinksRequest } from "../../../mocks/links/linksRequest";
-import { testQueryClient } from "../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../mocks/testQueryClient";
 import { LinksComponent } from "./links.component";
 
 describe("LinksComponent", () => {
@@ -84,7 +84,7 @@ async function renderLinks() {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter([
         {
           path: "tudasbazis/linkek",

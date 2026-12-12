@@ -7,10 +7,7 @@ import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { Title } from "@angular/platform-browser";
 import { provideRouter, Router } from "@angular/router";
-import {
-  provideTanStackQuery,
-  QueryClient,
-} from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery, QueryClient } from "@tanstack/angular-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/angular";
 import { userEvent } from "@testing-library/user-event";
 
@@ -22,7 +19,7 @@ import {
 import { createGetAdminKnowledgebaseItemOkResponse } from "../../../../mocks/admin/knowledgebase/createGetAdminKnowledgebaseItemOkResponse";
 import { createGetKnowledgebaseTagsOkResponse } from "../../../../mocks/knowledgebase/createGetKnowledgebaseTagsOkResponse";
 import { matchKnowledgebaseTagsRequest } from "../../../../mocks/knowledgebase/knowledgebaseTagsRequest";
-import { testQueryClient } from "../../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../../mocks/testQueryClient";
 import { BreadcrumbService } from "../../../services/breadcrumb.service";
 import { queryKeys } from "../../../services/queryKeys";
 import { AdminKnowledgebaseFormComponent } from "./admin-knowledgebase-form.component";
@@ -491,7 +488,7 @@ async function renderAdminKnowledgebaseForm(id?: string) {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter([{ path: "admin/tudasbazis", children: [] }]),
       provideZonelessChangeDetection(),
     ],

@@ -6,12 +6,12 @@ import {
 import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { provideRouter, Router } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 
 import { matchAdminNewsletterItemRequest } from "../../../../mocks/admin/newsletters/adminNewslettersRequest";
 import { createGetAdminNewsletterItemOkResponse } from "../../../../mocks/admin/newsletters/createGetAdminNewsletterItemOkResponse";
-import { testQueryClient } from "../../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../../mocks/testQueryClient";
 import { type AdminNewsletterResponseItem } from "../../../../types/admin-newsletters";
 import { AdminNewsletterDetailsComponent } from "./admin-newsletter-details.component";
 
@@ -147,7 +147,7 @@ async function renderAdminNewsletterDetails(id = "1") {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter([
         { path: "admin/hirlevel", children: [] },
         { path: "admin/hirlevel/:id/kuldes", children: [] },

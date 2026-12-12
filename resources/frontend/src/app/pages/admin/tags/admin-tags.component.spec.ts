@@ -6,7 +6,7 @@ import {
 import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { MatDialogModule } from "@angular/material/dialog";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/angular";
 import { userEvent } from "@testing-library/user-event";
 
@@ -14,7 +14,7 @@ import { matchAdminTagsRequest } from "../../../../mocks/admin/tags/adminTagsReq
 import { createGetAdminTagsOkResponse } from "../../../../mocks/admin/tags/createGetAdminTagsOkResponse";
 import { matchDeleteAdminTagRequest } from "../../../../mocks/admin/tags/deleteAdminTagRequest";
 import { matchUpdateAdminTagRequest } from "../../../../mocks/admin/tags/saveAdminTagRequest";
-import { testQueryClient } from "../../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../../mocks/testQueryClient";
 import { AdminTagsComponent } from "./admin-tags.component";
 
 describe("AdminTagsComponent", () => {
@@ -309,7 +309,7 @@ async function renderAdminTags() {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideZonelessChangeDetection(),
     ],
   });

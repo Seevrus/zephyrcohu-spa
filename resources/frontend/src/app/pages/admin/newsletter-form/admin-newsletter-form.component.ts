@@ -11,7 +11,7 @@ import { MatButton } from "@angular/material/button";
 import { MatError, MatFormField, MatLabel } from "@angular/material/form-field";
 import { MatInput } from "@angular/material/input";
 import { Router, RouterLink } from "@angular/router";
-import { injectMutation } from "@tanstack/angular-query-experimental";
+import { injectMutation } from "@tanstack/angular-query";
 
 import { ZephyrHttpError } from "../../../../api/ZephyrHttpError";
 import { type SaveAdminNewsletterRequest } from "../../../../types/admin-newsletters";

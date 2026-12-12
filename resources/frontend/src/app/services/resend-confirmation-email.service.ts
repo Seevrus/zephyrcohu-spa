@@ -1,5 +1,5 @@
 import { inject, Service, signal } from "@angular/core";
-import { injectMutation } from "@tanstack/angular-query-experimental";
+import { injectMutation } from "@tanstack/angular-query";
 
 import { ZephyrHttpError } from "../../api/ZephyrHttpError";
 import { UsersQueryService } from "./users.query.service";

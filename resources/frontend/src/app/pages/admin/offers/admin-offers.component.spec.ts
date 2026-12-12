@@ -7,14 +7,14 @@ import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { MatDialogModule } from "@angular/material/dialog";
 import { provideRouter, Router } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 import { userEvent } from "@testing-library/user-event";
 
 import { matchAdminOffersRequest } from "../../../../mocks/admin/offers/adminOffersRequest";
 import { createGetAdminOffersOkResponse } from "../../../../mocks/admin/offers/createGetAdminOffersOkResponse";
 import { matchDeleteAdminOfferRequest } from "../../../../mocks/admin/offers/deleteAdminOfferRequest";
-import { testQueryClient } from "../../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../../mocks/testQueryClient";
 import { AdminOffersComponent } from "./admin-offers.component";
 
 describe("AdminOffersComponent", () => {
@@ -268,7 +268,7 @@ async function renderAdminOffers() {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter([{ path: "admin/ajanlatok/:id", children: [] }]),
       provideZonelessChangeDetection(),
     ],

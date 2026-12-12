@@ -7,14 +7,14 @@ import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { MatDialogModule } from "@angular/material/dialog";
 import { provideRouter, Router } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 import { userEvent } from "@testing-library/user-event";
 
 import { matchAdminNewsRequest } from "../../../../mocks/admin/news/adminNewsRequest";
 import { createGetAdminNewsOkResponse } from "../../../../mocks/admin/news/createGetAdminNewsOkResponse";
 import { matchDeleteAdminNewsRequest } from "../../../../mocks/admin/news/deleteAdminNewsRequest";
-import { testQueryClient } from "../../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../../mocks/testQueryClient";
 import { AdminNewsComponent } from "./admin-news.component";
 
 describe("AdminNewsComponent", () => {
@@ -292,7 +292,7 @@ async function renderAdminNews() {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter([{ path: "admin/hirek/:id", children: [] }]),
       provideZonelessChangeDetection(),
     ],

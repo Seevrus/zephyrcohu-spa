@@ -7,14 +7,14 @@ import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { MatDialogModule } from "@angular/material/dialog";
 import { provideRouter, Router } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 import { userEvent } from "@testing-library/user-event";
 
 import { matchAdminKnowledgebaseRequest } from "../../../../mocks/admin/knowledgebase/adminKnowledgebaseRequest";
 import { createGetAdminKnowledgebaseOkResponse } from "../../../../mocks/admin/knowledgebase/createGetAdminKnowledgebaseOkResponse";
 import { matchDeleteAdminKnowledgebaseRequest } from "../../../../mocks/admin/knowledgebase/deleteAdminKnowledgebaseRequest";
-import { testQueryClient } from "../../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../../mocks/testQueryClient";
 import { AdminKnowledgebaseComponent } from "./admin-knowledgebase.component";
 
 describe("AdminKnowledgebaseComponent", () => {
@@ -336,7 +336,7 @@ async function renderAdminKnowledgebase() {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter([{ path: "admin/tudasbazis/:id", children: [] }]),
       provideZonelessChangeDetection(),
     ],

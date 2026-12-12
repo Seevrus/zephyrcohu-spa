@@ -16,7 +16,7 @@ describe("No Public News Available Component", () => {
     expect(
       screen.getByTestId("no-public-news-available-content").innerHTML,
     ).toBe(
-      '<p _ngcontent-a-c485892749=""> Jelenleg nincs elérhető nyilvános hírünk, azonban további 8 hír érhető el regisztrált felhasználóink számára. Kérjük <a _ngcontent-a-c485892749="" routerlink="/bejelentkezes" class="zephyr-link" href="/bejelentkezes">jelentkezzen be</a>, vagy <a _ngcontent-a-c485892749="" routerlink="/regisztracio" class="zephyr-link" href="/regisztracio">regisztráljon honlapunkra</a>! </p>',
+      '<p _ngcontent-a-c679064276=""> Jelenleg nincs elérhető nyilvános hírünk, azonban további 8 hír érhető el regisztrált felhasználóink számára. Kérjük <a _ngcontent-a-c679064276="" routerlink="/bejelentkezes" class="zephyr-link" href="/bejelentkezes">jelentkezzen be</a>, vagy <a _ngcontent-a-c679064276="" routerlink="/regisztracio" class="zephyr-link" href="/regisztracio">regisztráljon honlapunkra</a>! </p>',
     );
   });
 });

@@ -14,7 +14,7 @@ describe("No News Available Component", () => {
     );
 
     expect(screen.getByTestId("no-news-available-content").innerHTML).toBe(
-      '<p _ngcontent-a-c1866295901=""> Kérjük, látogasson el később az oldalunkra, vagy vegye fel velünk a kapcsolatot. </p><p _ngcontent-a-c1866295901=""> Írjon nekünk a <a _ngcontent-a-c1866295901="" class="zephyr-link" href="mailto:zephyr.bt@gmail.com">zephyr.bt@gmail.com</a> címre. </p>',
+      '<p _ngcontent-a-c1322359396=""> Kérjük, látogasson el később az oldalunkra, vagy vegye fel velünk a kapcsolatot. </p><p _ngcontent-a-c1322359396=""> Írjon nekünk a <a _ngcontent-a-c1322359396="" class="zephyr-link" href="mailto:zephyr.bt@gmail.com">zephyr.bt@gmail.com</a> címre. </p>',
     );
   });
 });

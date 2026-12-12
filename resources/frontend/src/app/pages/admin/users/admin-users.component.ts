@@ -2,10 +2,7 @@ import { Component, computed, inject, signal } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { MatProgressBar } from "@angular/material/progress-bar";
 import { Router } from "@angular/router";
-import {
-  injectMutation,
-  injectQuery,
-} from "@tanstack/angular-query-experimental";
+import { injectMutation, injectQuery } from "@tanstack/angular-query";
 import { AgGridAngular } from "ag-grid-angular";
 import { type ColDef, type ICellRendererParams } from "ag-grid-community";
 

@@ -6,7 +6,7 @@ import {
 import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { provideRouter, Router } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 import { userEvent } from "@testing-library/user-event";
 
@@ -16,7 +16,7 @@ import {
 } from "../../../../mocks/admin/users/adminUsersRequest";
 import { createAdminUserItemOkResponse } from "../../../../mocks/admin/users/createAdminUserItemOkResponse";
 import { createGetAdminUsersOkResponse } from "../../../../mocks/admin/users/createGetAdminUsersOkResponse";
-import { testQueryClient } from "../../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../../mocks/testQueryClient";
 import { type AdminUserResponse } from "../../../../types/admin-users";
 import { FlashMessageService } from "../../../services/flash-message.service";
 import { AdminUserFormComponent } from "./admin-user-form.component";
@@ -393,7 +393,7 @@ async function renderAdminUserForm(id = "1") {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter([{ path: "admin/felhasznalok", children: [] }]),
       provideZonelessChangeDetection(),
     ],

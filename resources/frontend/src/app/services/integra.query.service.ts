@@ -4,10 +4,7 @@ import {
   type HttpResponse,
 } from "@angular/common/http";
 import { inject, Service } from "@angular/core";
-import {
-  mutationOptions,
-  queryOptions,
-} from "@tanstack/angular-query-experimental";
+import { mutationOptions, queryOptions } from "@tanstack/angular-query";
 import { catchError, lastValueFrom, map, throwError } from "rxjs";
 
 import { type ZephyrHttpError } from "../../api/ZephyrHttpError";

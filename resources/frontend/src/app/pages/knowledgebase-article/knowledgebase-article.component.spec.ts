@@ -7,7 +7,7 @@ import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { Title } from "@angular/platform-browser";
 import { provideRouter, Router } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 import { type UserEvent, userEvent } from "@testing-library/user-event";
 
@@ -15,7 +15,7 @@ import { createGetKnowledgebaseItemErrorResponse } from "../../../mocks/knowledg
 import { createGetKnowledgebaseItemOkResponse } from "../../../mocks/knowledgebase/createGetKnowledgebaseItemOkResponse";
 import { matchKnowledgebaseItemRequest } from "../../../mocks/knowledgebase/knowledgebaseItemRequest";
 import { matchMarkKnowledgebaseItemAsReadRequest } from "../../../mocks/knowledgebase/markKnowledgebaseItemAsReadRequest";
-import { testQueryClient } from "../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../mocks/testQueryClient";
 import { BreadcrumbService } from "../../services/breadcrumb.service";
 import { KnowledgebaseArticleComponent } from "./knowledgebase-article.component";
 
@@ -266,7 +266,7 @@ async function renderKnowledgebaseArticle(id = "1") {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter([{ path: "tudasbazis/cikkek", children: [] }]),
       provideZonelessChangeDetection(),
     ],

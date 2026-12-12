@@ -76,7 +76,7 @@ describe("News Article List Item", () => {
     expect(
       (await screen.findByTestId("news-article-additional-content")).innerHTML,
     ).toBe(
-      '<a _ngcontent-a-c325374086="" class="zephyr-link" href="/hirek/1">Tovább...</a>',
+      '<a _ngcontent-a-c165173279="" class="zephyr-link" href="/hirek/1">Tovább...</a>',
     );
   });
 });

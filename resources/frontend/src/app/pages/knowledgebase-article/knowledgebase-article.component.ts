@@ -4,10 +4,7 @@ import { MatDivider } from "@angular/material/list";
 import { MatProgressBar } from "@angular/material/progress-bar";
 import { DomSanitizer, Title } from "@angular/platform-browser";
 import { Router } from "@angular/router";
-import {
-  injectMutation,
-  injectQuery,
-} from "@tanstack/angular-query-experimental";
+import { injectMutation, injectQuery } from "@tanstack/angular-query";
 import DOMPurify from "dompurify";
 
 import { formatDisplayDate } from "../../../mappers/dates";

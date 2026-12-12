@@ -15,7 +15,7 @@ describe("CookieConsentComponent", () => {
     );
 
     expect(container.querySelector(".mat-mdc-card-content")!.innerHTML).toBe(
-      '<p _ngcontent-a-c3879759804=""> Az oldal biztonságos működése érdekében sütiket használunk. Nem használjuk fel az Ön adatait sem elemzési, sem hirdetési célokra és nem is adjuk tovább azokat semmilyen harmadik fél számára. </p><p _ngcontent-a-c3879759804=""> Bővebb információért kérjük olvassa el <a _ngcontent-a-c3879759804="" href="#" class="zephyr-link">adatvédelmi tájékoztatónkat.</a></p>',
+      '<p _ngcontent-a-c4293735957=""> Az oldal biztonságos működése érdekében sütiket használunk. Nem használjuk fel az Ön adatait sem elemzési, sem hirdetési célokra és nem is adjuk tovább azokat semmilyen harmadik fél számára. </p><p _ngcontent-a-c4293735957=""> Bővebb információért kérjük olvassa el <a _ngcontent-a-c4293735957="" href="#" class="zephyr-link">adatvédelmi tájékoztatónkat.</a></p>',
     );
   });
 

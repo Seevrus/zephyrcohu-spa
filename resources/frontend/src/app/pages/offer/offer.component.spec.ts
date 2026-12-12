@@ -7,13 +7,13 @@ import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { Title } from "@angular/platform-browser";
 import { provideRouter, Router } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 
 import { createGetOfferItemErrorResponse } from "../../../mocks/offers/createGetOfferItemErrorResponse";
 import { createGetOfferItemOkResponse } from "../../../mocks/offers/createGetOfferItemOkResponse";
 import { matchOfferItemRequest } from "../../../mocks/offers/offerItemRequest";
-import { testQueryClient } from "../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../mocks/testQueryClient";
 import { BreadcrumbService } from "../../services/breadcrumb.service";
 import { OfferComponent } from "./offer.component";
 
@@ -230,7 +230,7 @@ async function renderOffer(id = "1") {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter([{ path: "ajanlatok", children: [] }]),
       provideZonelessChangeDetection(),
     ],

@@ -8,7 +8,7 @@ import {
 import { type PageEvent } from "@angular/material/paginator";
 import { MatProgressBar } from "@angular/material/progress-bar";
 import { RouterLink } from "@angular/router";
-import { injectQuery } from "@tanstack/angular-query-experimental";
+import { injectQuery } from "@tanstack/angular-query";
 
 import { AdditionalKnowledgebaseAvailableComponent } from "../../components/additional-knowledgebase-available/additional-knowledgebase-available.component";
 import { FormUnexpectedErrorComponent } from "../../components/form-alerts/form-unexpected-error/form-unexpected-error.component";

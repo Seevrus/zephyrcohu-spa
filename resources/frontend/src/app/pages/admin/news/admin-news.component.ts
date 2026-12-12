@@ -6,10 +6,7 @@ import { MatFormField, MatLabel } from "@angular/material/form-field";
 import { MatInput } from "@angular/material/input";
 import { MatProgressBar } from "@angular/material/progress-bar";
 import { Router, RouterLink } from "@angular/router";
-import {
-  injectMutation,
-  injectQuery,
-} from "@tanstack/angular-query-experimental";
+import { injectMutation, injectQuery } from "@tanstack/angular-query";
 import { AgGridAngular } from "ag-grid-angular";
 import { type ColDef } from "ag-grid-community";
 import { debounceTime } from "rxjs";

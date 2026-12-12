@@ -6,10 +6,10 @@ import {
 import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { type PartialMatchRouteSnapshot } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { waitFor } from "@testing-library/angular";
 
-import { testQueryClient } from "../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../mocks/testQueryClient";
 import { createGetSessionOkResponse } from "../../mocks/users/createGetSessionOkResponse";
 import getSessionErrorResponse from "../../mocks/users/getSessionErrorResponse.json";
 import { sessionRequest } from "../../mocks/users/sessionRequest";
@@ -21,7 +21,7 @@ describe("adminGuard", () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideTanStackQuery(testQueryClient),
+        provideTanStackQuery(createTestQueryClient),
         provideZonelessChangeDetection(),
       ],
     });

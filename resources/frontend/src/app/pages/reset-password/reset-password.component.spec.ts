@@ -10,11 +10,11 @@ import {
   Router,
   withComponentInputBinding,
 } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 import { type UserEvent, userEvent } from "@testing-library/user-event";
 
-import { testQueryClient } from "../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../mocks/testQueryClient";
 import { createGetSessionOkResponse } from "../../../mocks/users/createGetSessionOkResponse";
 import { createResetPasswordErrorResponse } from "../../../mocks/users/createResetPasswordErrorResponse";
 import { resetPasswordRequest } from "../../../mocks/users/resetPasswordRequest";
@@ -339,7 +339,7 @@ async function renderResetPasswordComponent(
         ],
         withComponentInputBinding(),
       ),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideZonelessChangeDetection(),
     ],
   });

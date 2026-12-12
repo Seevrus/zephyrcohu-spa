@@ -7,10 +7,7 @@ import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { Title } from "@angular/platform-browser";
 import { provideRouter, Router } from "@angular/router";
-import {
-  provideTanStackQuery,
-  QueryClient,
-} from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery, QueryClient } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 import { userEvent } from "@testing-library/user-event";
 
@@ -20,7 +17,7 @@ import {
   matchUpdateAdminNewsRequest,
 } from "../../../../mocks/admin/news/createAdminNewsRequest";
 import { createGetAdminNewsItemOkResponse } from "../../../../mocks/admin/news/createGetAdminNewsItemOkResponse";
-import { testQueryClient } from "../../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../../mocks/testQueryClient";
 import { BreadcrumbService } from "../../../services/breadcrumb.service";
 import { queryKeys } from "../../../services/queryKeys";
 import { AdminNewsFormComponent } from "./admin-news-form.component";
@@ -319,7 +316,7 @@ async function renderAdminNewsForm(id?: string) {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter([{ path: "admin/hirek", children: [] }]),
       provideZonelessChangeDetection(),
     ],

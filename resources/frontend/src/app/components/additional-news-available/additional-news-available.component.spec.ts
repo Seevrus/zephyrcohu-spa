@@ -16,7 +16,7 @@ describe("Additional News Available Component", () => {
     expect(
       screen.getByTestId("additional-news-available-content").innerHTML,
     ).toBe(
-      '<p _ngcontent-a-c1754253665=""> Regisztrált felhasználóink számára további 10 hír érhető el. Kérjük <a _ngcontent-a-c1754253665="" routerlink="/bejelentkezes" class="zephyr-link" href="/bejelentkezes">jelentkezzen be</a>, vagy <a _ngcontent-a-c1754253665="" routerlink="/regisztracio" class="zephyr-link" href="/regisztracio">regisztráljon honlapunkra</a>! </p>',
+      '<p _ngcontent-a-c4139649192=""> Regisztrált felhasználóink számára további 10 hír érhető el. Kérjük <a _ngcontent-a-c4139649192="" routerlink="/bejelentkezes" class="zephyr-link" href="/bejelentkezes">jelentkezzen be</a>, vagy <a _ngcontent-a-c4139649192="" routerlink="/regisztracio" class="zephyr-link" href="/regisztracio">regisztráljon honlapunkra</a>! </p>',
     );
   });
 });

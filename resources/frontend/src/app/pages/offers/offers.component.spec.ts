@@ -10,14 +10,14 @@ import {
   Router,
   withComponentInputBinding,
 } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor, within } from "@testing-library/angular";
 import { type UserEvent, userEvent } from "@testing-library/user-event";
 
 import { createGetOffersOkResponse } from "../../../mocks/offers/createGetOffersOkResponse";
 import getOffersErrorResponse from "../../../mocks/offers/getOffersErrorResponse.json";
 import { matchOffersRequest } from "../../../mocks/offers/offersRequest";
-import { testQueryClient } from "../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../mocks/testQueryClient";
 import { OffersComponent } from "./offers.component";
 
 describe("OffersComponent", () => {
@@ -240,7 +240,7 @@ async function renderOffers(page = 1) {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter(
         [
           {

@@ -23,10 +23,7 @@ import { MatInput } from "@angular/material/input";
 import { MatRadioButton, MatRadioGroup } from "@angular/material/radio";
 import { Title } from "@angular/platform-browser";
 import { Router, RouterLink } from "@angular/router";
-import {
-  injectMutation,
-  injectQuery,
-} from "@tanstack/angular-query-experimental";
+import { injectMutation, injectQuery } from "@tanstack/angular-query";
 
 import { ZephyrHttpError } from "../../../../api/ZephyrHttpError";
 import { ZephyrValidationHttpError } from "../../../../api/ZephyrValidationHttpError";

@@ -7,7 +7,7 @@ import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { MatDialogModule } from "@angular/material/dialog";
 import { provideRouter } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/angular";
 import { userEvent } from "@testing-library/user-event";
 
@@ -17,7 +17,7 @@ import {
   matchUpdateAdminLinkCategoryRequest,
 } from "../../../../mocks/admin/links/adminLinkCategoryRequests";
 import { createGetAdminLinkCategoriesOkResponse } from "../../../../mocks/admin/links/createGetAdminLinkCategoriesOkResponse";
-import { testQueryClient } from "../../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../../mocks/testQueryClient";
 import { AdminLinkCategoriesComponent } from "./admin-link-categories.component";
 
 describe("AdminLinkCategoriesComponent", () => {
@@ -330,7 +330,7 @@ async function renderAdminLinkCategories() {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter([{ path: "admin/linkek", children: [] }]),
       provideZonelessChangeDetection(),
     ],

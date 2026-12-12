@@ -8,7 +8,7 @@ import {
   MatNavList,
 } from "@angular/material/list";
 import { MatProgressBar } from "@angular/material/progress-bar";
-import { injectQuery } from "@tanstack/angular-query-experimental";
+import { injectQuery } from "@tanstack/angular-query";
 
 import { type LinkResponse } from "../../../types/links";
 import { FormUnexpectedErrorComponent } from "../../components/form-alerts/form-unexpected-error/form-unexpected-error.component";

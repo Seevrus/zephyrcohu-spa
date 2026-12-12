@@ -6,11 +6,11 @@ import {
 import { Component, provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { Router } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 import userEvent from "@testing-library/user-event/dist/cjs/index.js";
 
-import { testQueryClient } from "../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../mocks/testQueryClient";
 import { createGetSessionOkResponse } from "../../mocks/users/createGetSessionOkResponse";
 import getSessionErrorResponse from "../../mocks/users/getSessionErrorResponse.json";
 import { logoutRequest } from "../../mocks/users/logoutRequest";
@@ -72,10 +72,9 @@ describe("Header", () => {
   });
 
   test("should show the correct location breadcrumb", async () => {
-    const { breadcrumbService, fixture } = await renderHeader();
+    const { breadcrumbService } = await renderHeader();
 
     breadcrumbService.setBreadcrumb("Főoldal");
-    await fixture.whenStable();
 
     await expect(
       screen.findByTestId("header-breadcrumb"),
@@ -170,7 +169,7 @@ async function renderHeader({ initialRoute }: { initialRoute?: string } = {}) {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideZonelessChangeDetection(),
     ],
   });

@@ -15,7 +15,7 @@ import {
   injectMutation,
   injectQuery,
   QueryClient,
-} from "@tanstack/angular-query-experimental";
+} from "@tanstack/angular-query";
 import DOMPurify from "dompurify";
 
 import { ZephyrHttpError } from "../../../../api/ZephyrHttpError";

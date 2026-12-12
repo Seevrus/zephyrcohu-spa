@@ -6,10 +6,7 @@ import {
 import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { provideRouter, Router } from "@angular/router";
-import {
-  provideTanStackQuery,
-  QueryClient,
-} from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery, QueryClient } from "@tanstack/angular-query";
 import { render, screen, waitFor, within } from "@testing-library/angular";
 import { userEvent } from "@testing-library/user-event";
 
@@ -21,7 +18,7 @@ import {
   matchCreateAdminLinkRequest,
   matchUpdateAdminLinkRequest,
 } from "../../../../mocks/admin/links/saveAdminLinkRequest";
-import { testQueryClient } from "../../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../../mocks/testQueryClient";
 import { queryKeys } from "../../../services/queryKeys";
 import { AdminLinkFormComponent } from "./admin-link-form.component";
 
@@ -433,7 +430,7 @@ async function renderAdminLinkForm(id?: string) {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter([{ path: "admin/linkek", children: [] }]),
       provideZonelessChangeDetection(),
     ],

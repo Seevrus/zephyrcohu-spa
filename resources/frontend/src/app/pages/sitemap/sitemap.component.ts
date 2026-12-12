@@ -8,7 +8,7 @@ import {
   MatNavList,
 } from "@angular/material/list";
 import { RouterLink } from "@angular/router";
-import { injectQuery } from "@tanstack/angular-query-experimental";
+import { injectQuery } from "@tanstack/angular-query";
 
 import { UsersQueryService } from "../../services/users.query.service";
 

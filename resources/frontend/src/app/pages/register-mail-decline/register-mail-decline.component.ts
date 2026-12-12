@@ -1,6 +1,6 @@
 import { Component, effect, inject, input, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { injectMutation } from "@tanstack/angular-query-experimental";
+import { injectMutation } from "@tanstack/angular-query";
 
 import { ZephyrHttpError } from "../../../api/ZephyrHttpError";
 import { zephyr } from "../../../constants/forms";

@@ -2,7 +2,7 @@ import { Component, computed, inject } from "@angular/core";
 import { MatButton } from "@angular/material/button";
 import { MatProgressBar } from "@angular/material/progress-bar";
 import { Router, RouterLink } from "@angular/router";
-import { injectQuery } from "@tanstack/angular-query-experimental";
+import { injectQuery } from "@tanstack/angular-query";
 import { AgGridAngular } from "ag-grid-angular";
 import { type ColDef } from "ag-grid-community";
 

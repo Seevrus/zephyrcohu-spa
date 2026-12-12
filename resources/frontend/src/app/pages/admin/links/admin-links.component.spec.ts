@@ -7,14 +7,14 @@ import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { MatDialogModule } from "@angular/material/dialog";
 import { provideRouter, Router } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 import { userEvent } from "@testing-library/user-event";
 
 import { matchAdminLinksRequest } from "../../../../mocks/admin/links/adminLinksRequest";
 import { createGetAdminLinksOkResponse } from "../../../../mocks/admin/links/createGetAdminLinksOkResponse";
 import { matchDeleteAdminLinkRequest } from "../../../../mocks/admin/links/deleteAdminLinkRequest";
-import { testQueryClient } from "../../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../../mocks/testQueryClient";
 import { AdminLinksComponent } from "./admin-links.component";
 
 describe("AdminLinksComponent", () => {
@@ -232,7 +232,7 @@ async function renderAdminLinks() {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter([{ path: "admin/linkek/:id", children: [] }]),
       provideZonelessChangeDetection(),
     ],

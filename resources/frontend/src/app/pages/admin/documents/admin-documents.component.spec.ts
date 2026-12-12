@@ -7,14 +7,14 @@ import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { MatDialogModule } from "@angular/material/dialog";
 import { provideRouter, Router } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 import { userEvent } from "@testing-library/user-event";
 
 import { matchAdminDocumentsRequest } from "../../../../mocks/admin/documents/adminDocumentsRequest";
 import { createGetAdminDocumentsOkResponse } from "../../../../mocks/admin/documents/createGetAdminDocumentsOkResponse";
 import { matchDeleteAdminDocumentRequest } from "../../../../mocks/admin/documents/deleteAdminDocumentRequest";
-import { testQueryClient } from "../../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../../mocks/testQueryClient";
 import { AdminDocumentsComponent } from "./admin-documents.component";
 
 describe("AdminDocumentsComponent", () => {
@@ -233,7 +233,7 @@ async function renderAdminDocuments() {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter([{ path: "admin/integra/:id", children: [] }]),
       provideZonelessChangeDetection(),
     ],

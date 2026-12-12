@@ -10,14 +10,14 @@ import {
   Router,
   withComponentInputBinding,
 } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor, within } from "@testing-library/angular";
 import { type UserEvent, userEvent } from "@testing-library/user-event";
 
 import { createGetNewsOkResponse } from "../../../mocks/news/createGetNewsOkResponse";
 import getNewsErrorResponse from "../../../mocks/news/getNewsErrorResponse.json";
 import { matchNewsRequest } from "../../../mocks/news/newsRequest";
-import { testQueryClient } from "../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../mocks/testQueryClient";
 import { NewsComponent } from "./news.component";
 
 describe("NewsComponent", () => {
@@ -240,7 +240,7 @@ async function renderNews(page = 1) {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter(
         [
           {

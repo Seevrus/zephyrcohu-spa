@@ -7,13 +7,13 @@ import { provideLocationMocks } from "@angular/common/testing";
 import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { provideRouter, withComponentInputBinding } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 import userEvent from "@testing-library/user-event";
 import { CookieService } from "ngx-cookie-service";
 import { describe } from "vitest";
 
-import { testQueryClient } from "../mocks/testQueryClient";
+import { createTestQueryClient } from "../mocks/testQueryClient";
 import { createGetSessionOkResponse } from "../mocks/users/createGetSessionOkResponse";
 import getSessionErrorResponse from "../mocks/users/getSessionErrorResponse.json";
 import { sessionRequest } from "../mocks/users/sessionRequest";
@@ -440,7 +440,7 @@ function renderAppComponent(initialRoute: string) {
     initialRoute,
     providers: [
       provideHttpClient(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideHttpClientTesting(),
       provideRouter(routes, withComponentInputBinding()),
       provideLocationMocks(),

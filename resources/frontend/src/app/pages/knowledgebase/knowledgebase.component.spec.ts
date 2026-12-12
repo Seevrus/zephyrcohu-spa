@@ -6,7 +6,7 @@ import {
 import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { provideRouter, withComponentInputBinding } from "@angular/router";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor, within } from "@testing-library/angular";
 import { type UserEvent, userEvent } from "@testing-library/user-event";
 
@@ -15,7 +15,7 @@ import { createGetKnowledgebaseTagsOkResponse } from "../../../mocks/knowledgeba
 import getKnowledgebaseErrorResponse from "../../../mocks/knowledgebase/getKnowledgebaseErrorResponse.json";
 import { matchKnowledgebaseRequest } from "../../../mocks/knowledgebase/knowledgebaseRequest";
 import { matchKnowledgebaseTagsRequest } from "../../../mocks/knowledgebase/knowledgebaseTagsRequest";
-import { testQueryClient } from "../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../mocks/testQueryClient";
 import { KnowledgebaseComponent } from "./knowledgebase.component";
 
 describe("KnowledgebaseComponent", () => {
@@ -235,7 +235,7 @@ async function renderKnowledgebase(page = 1, tag?: number) {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideRouter(
         [
           {

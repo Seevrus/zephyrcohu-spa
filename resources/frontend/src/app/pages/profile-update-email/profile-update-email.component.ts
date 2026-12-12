@@ -15,7 +15,7 @@ import {
   MatInput,
   MatLabel,
 } from "@angular/material/input";
-import { injectMutation } from "@tanstack/angular-query-experimental";
+import { injectMutation } from "@tanstack/angular-query";
 
 import { ZephyrHttpError } from "../../../api/ZephyrHttpError";
 import { ButtonLoadableComponent } from "../../components/button-loadable/button-loadable.component";

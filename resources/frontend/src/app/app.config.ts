@@ -8,11 +8,8 @@ import {
   TitleStrategy,
   withComponentInputBinding,
 } from "@angular/router";
-import {
-  provideTanStackQuery,
-  QueryClient,
-} from "@tanstack/angular-query-experimental";
-import { withDevtools } from "@tanstack/angular-query-experimental/devtools";
+import { provideTanStackQuery, QueryClient } from "@tanstack/angular-query";
+import { withDevtools } from "@tanstack/angular-query-devtools";
 import { provideNgxSkeletonLoader } from "ngx-skeleton-loader";
 
 import { ZephyrHttpError } from "../api/ZephyrHttpError";
@@ -63,7 +60,7 @@ export const appConfig: ApplicationConfig = {
       withInterceptors([credentialsInterceptor, xsrfInterceptor]),
     ),
     provideRouter(routes, withComponentInputBinding()),
-    provideTanStackQuery(queryClient, withDevtools()),
+    provideTanStackQuery(() => queryClient, withDevtools()),
     { provide: TitleStrategy, useClass: AppTitleStrategy },
     provideNgxSkeletonLoader(),
   ],

@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from "@angular/core";
-import { injectMutation } from "@tanstack/angular-query-experimental";
+import { injectMutation } from "@tanstack/angular-query";
 import type { ICellRendererAngularComp } from "ag-grid-angular";
 import type { ICellRendererParams } from "ag-grid-community";
 

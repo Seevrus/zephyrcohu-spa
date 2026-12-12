@@ -5,13 +5,13 @@ import {
 } from "@angular/common/http/testing";
 import { provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { provideTanStackQuery } from "@tanstack/angular-query-experimental";
+import { provideTanStackQuery } from "@tanstack/angular-query";
 import { render, screen, waitFor } from "@testing-library/angular";
 import userEvent from "@testing-library/user-event";
 
 import requestOfferErrorResponse from "../../../mocks/offers/requestOfferErrorResponse.json";
 import { requestOfferRequest } from "../../../mocks/offers/requestOfferRequest";
-import { testQueryClient } from "../../../mocks/testQueryClient";
+import { createTestQueryClient } from "../../../mocks/testQueryClient";
 import { RequestQuoteComponent } from "./request-quote.component";
 
 describe("Request Quote Component", () => {
@@ -205,7 +205,7 @@ async function renderRequestQuoteComponent() {
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      provideTanStackQuery(testQueryClient),
+      provideTanStackQuery(createTestQueryClient),
       provideZonelessChangeDetection(),
     ],
   });

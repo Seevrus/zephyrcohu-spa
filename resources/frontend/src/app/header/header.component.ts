@@ -8,10 +8,7 @@ import {
   RouterLink,
   RouterLinkActive,
 } from "@angular/router";
-import {
-  injectMutation,
-  injectQuery,
-} from "@tanstack/angular-query-experimental";
+import { injectMutation, injectQuery } from "@tanstack/angular-query";
 import { NgxSkeletonLoaderComponent } from "ngx-skeleton-loader";
 import { filter, map } from "rxjs";
 
